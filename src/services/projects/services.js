@@ -1,5 +1,13 @@
 import client from "@/api/axios";
 
-export const getAllProjectsFn= async(page)=>
-    await client.get("/api/projects", { params: { page } })
-.then((res)=> res.data).catch((err)=> err.response.data);
+export const getAllProjectsFn= async(page)=> {
+    const res = await client.get("/api/projects", { params: { page } })
+    return res.data
+}
+
+
+
+export const getAllProjectByIdFn= async(id)=> {
+    const res = await client.get(`/api/projects/${id}`)
+    return res.data
+}

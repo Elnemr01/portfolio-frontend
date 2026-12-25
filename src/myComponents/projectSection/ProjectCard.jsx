@@ -5,11 +5,12 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from "@/components/ui/accordion"
-import { Link2 } from 'lucide-react'
+import { Eye, Link2 } from 'lucide-react'
 
 import {
     SiGithub,
 } from 'react-icons/si'
+import { Link } from 'react-router'
 
 
 
@@ -28,7 +29,7 @@ const ProjectCard = ({project,first}) => {
                 defaultValue={`${first ? 'opened' : ''}`}
                 className="w-full border border-dark p-4 dark:border-secondary rounded-lg cursor-pointer">
                 <AccordionItem value={'opened'}>
-                    <AccordionTrigger className='flex gap-4'>
+                    <AccordionTrigger switches={"false"} className='flex gap-4'>
                         <div className="front flex flex-col gap-2 text-base">
                             <h2 className='text-lg md:text-2xl text-primary '>
                                 {project.title}
@@ -38,19 +39,24 @@ const ProjectCard = ({project,first}) => {
                             <h3 className=' text-dark dark:text-secondary'>{project.subtitle}</h3>
                             <div className="links flex items-center gap-4">
                                 {project.github && <a href={project.github} target='_blank' rel='noopener noreferrer'
-                                className='flex items-center text-light gap-2 dark:text-dark px-2 py-1 font-semibold bg-dark dark:bg-light rounded-md cursor-pointer'>
-                                    <SiGithub size={20} className="text-"/>
+                                className='flex items-center text-sm text-light gap-2 dark:text-dark px-2 py-1 font-semibold bg-dark dark:bg-light rounded-md cursor-pointer'>
+                                    <SiGithub size={17} className="text-"/>
                                     <span>View Code</span>
                                 </a>}
                                 {project.live && <a href={project.live} target='_blank' rel='noopener noreferrer'
-                                className='flex items-center text-light gap-2 dark:text-dark px-2 py-1 font-semibold bg-dark dark:bg-light rounded-md cursor-pointer'>
-                                    <Link2 size={20} className="text-"/>
+                                className='flex items-center text-sm text-light gap-2 dark:text-dark px-2 py-1 font-semibold bg-dark dark:bg-light rounded-md cursor-pointer'>
+                                    <Link2 size={17} className=""/>
                                     <span>Live</span>
                                 </a>}
+                                <Link to={`/project/${project._id}`}
+                                className='flex items-center text-sm text-light gap-2 dark:text-dark px-2 py-1 font-semibold bg-dark dark:bg-light rounded-md cursor-pointer'>
+                                    <Eye size={16} className=""/>
+                                    <span>Details</span>
+                                </Link>
                             </div>
                         </div>
                     </AccordionTrigger>
-                    <AccordionContent>
+                    {/* <AccordionContent>
                         <div className="description border border-y-dark dark:border-secondary dark:border-x-transparent  border-transparent p-4 mt-4">
                             <h3 className='text-lg font-semibold text-dark dark:text-secondary mb-4'>Description</h3>
                             <ul className=' flex flex-col gap-3 list-disc pl-4 text-base'>
@@ -96,7 +102,7 @@ const ProjectCard = ({project,first}) => {
                             }
 
                         </div>
-                    </AccordionContent>
+                    </AccordionContent> */}
                 </AccordionItem>
         </Accordion>
         </div>
