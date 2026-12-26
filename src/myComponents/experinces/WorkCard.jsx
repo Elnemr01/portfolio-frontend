@@ -1,4 +1,5 @@
 import React from 'react'
+import { motion } from 'framer-motion'
 import {
     Accordion,
     AccordionContent,
@@ -11,7 +12,11 @@ import { Calendar, MapPin } from 'lucide-react'
 
 const WorkCard = ({card}) => {
     return (
-        <div className='card'>
+        <motion.div
+            className='card'
+            whileHover={{ y: -5 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+        >
             <Accordion
                 type="single"
                 defaultValue={`${card.id==='01' ? 'opened' : ''}`}
@@ -44,7 +49,7 @@ const WorkCard = ({card}) => {
                     </AccordionContent>
                 </AccordionItem>
         </Accordion>
-        </div>
+        </motion.div>
     )
 }
 

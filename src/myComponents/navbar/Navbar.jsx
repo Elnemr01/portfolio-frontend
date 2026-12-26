@@ -1,6 +1,7 @@
 import { navLinks } from '@/constants/data'
 import { Layers, Menu, Moon, Sun, Thermometer } from 'lucide-react'
 import React, { useCallback, useMemo } from 'react'
+import { motion } from 'framer-motion'
 import { Button } from "@/components/ui/button"
 import {
     DropdownMenu,
@@ -22,22 +23,38 @@ const Navbar = () => {
     }, [theme])
 
     return (
-        <header className='py-5 shadow-md dark:shadow-primary fixed top-0 left-0  mx-auto w-full z-50 bg-background'>
+        <motion.header
+            className='py-5 shadow-md dark:shadow-primary fixed top-0 left-0  mx-auto w-full z-50 bg-background'
+            initial={{ y: -60, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.5, ease: [0.21, 0.47, 0.32, 0.98] }}
+        >
             <div className="container flex items-center justify-between">
-                <div className="logo">
+                <motion.div
+                    className="logo"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.2, duration: 0.5 }}
+                >
                     <span className='text-primary font-semibold text-2xl'>Elnemr</span>
                     <span className='text-primary-1 font-semibold'>.</span>
                     <span className='text-dark dark:text-light font-semibold'>Dev</span>
-                </div>
+                </motion.div>
                 <nav className=" items-center gap-4 flex">
                     <ul className="links hidden gap-4 items-center sm:flex">
                         {
                             links.map((link, index) => (
-                                <li key={index}>
+                                <motion.li
+                                    key={index}
+                                    initial={{ opacity: 0, y: -10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: 0.15 + index * 0.07, duration: 0.4 }}
+                                    whileHover={{ y: -2 }}
+                                >
                                     <a href={link.to} className={'text-dark dark:text-light font-semibold'}>
                                         {link.title}
                                     </a>
-                                </li>
+                                </motion.li>
                             ))
                         }
                     </ul>
@@ -61,17 +78,22 @@ const Navbar = () => {
                             </DropdownMenuContent>
                         </DropdownMenu>
                     </div>
-                    <div className="theme">
+                    <motion.div
+                        className="theme"
+                        whileHover={{ rotate: 25, scale: 1.15 }}
+                        whileTap={{ scale: 0.9, rotate: -20 }}
+                        transition={{ type: 'spring', stiffness: 400, damping: 15 }}
+                    >
                         {theme === "dark" ? (
                             <Sun className="h-[1.2rem] w-[1.2rem] cursor-pointer" onClick={()=> toggleTheme()}/>
                         ) : (
                             <Moon className="h-[1.2rem] w-[1.2rem] cursor-pointer" onClick={()=> toggleTheme()}/>
                         )}
-                    </div>
+                    </motion.div>
                 </nav>
 
             </div>
-        </header>
+        </motion.header>
     )
 
 }

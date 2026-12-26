@@ -1,11 +1,13 @@
 import { BadgeAlertIcon, FaceExpressionless } from 'lucide-react'
 import React, { useState } from 'react'
+import { motion } from 'framer-motion'
 import WorkCard from './WorkCard'
 import useGetExperiences from '@/hooks/experiences/useGetExperiences'
 import Error from '../models/Error'
 import Loading from '../models/Loading'
 import { useInView } from 'react-intersection-observer'
 import Empty from '../models/Empty'
+import { fadeUp, staggerContainer } from '@/lib/animations'
 
 const Experinces = () => {
     const [page,setPage] = useState(1);
@@ -29,11 +31,21 @@ const Experinces = () => {
                 experiences?.data?.experiences?.length === 0 ?
                 <Empty name={'Experiences'}/>
                 :
-                <div className="text my-4 flex flex-col gap-4">
+                <motion.div
+                    className="text my-4 flex flex-col gap-4"
+                    variants={staggerContainer(0.15)}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.1 }}
+                >
                     {
-                        experiences?.data?.experiences?.map((card,i)=> <WorkCard key={card._id} card={card} first={i===0}/>)
+                        experiences?.data?.experiences?.map((card,i)=> (
+                            <motion.div key={card._id} variants={fadeUp}>
+                                <WorkCard card={card} first={i===0}/>
+                            </motion.div>
+                        ))
                     }
-                </div>
+                </motion.div>
             }
         </div>
     ) 

@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react'
+import { motion } from 'framer-motion'
 import {
     Accordion,
     AccordionContent,
@@ -23,14 +24,23 @@ const ProjectCard = ({project,first}) => {
         }
     },[])
     return (
-        <div className='card'>
+        <motion.div
+            className='card'
+            whileHover={{ y: -5 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+        >
             <Accordion
                 type="single"
                 defaultValue={`${first ? 'opened' : ''}`}
                 className="w-full border border-dark p-4 dark:border-secondary rounded-lg cursor-pointer">
                 <AccordionItem value={'opened'}>
                     <AccordionTrigger switches={"false"} className='flex gap-4'>
-                        <div className="front flex flex-col gap-2 text-base">
+                        <motion.div
+                            className="front flex flex-col gap-2 text-base"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ duration: 0.5 }}
+                        >
                             <h2 className='text-lg md:text-2xl text-primary '>
                                 {project.title}
                                 <span className={`ml-4 text-sm font-semibold px-2 py-1 rounded-full
@@ -54,7 +64,7 @@ const ProjectCard = ({project,first}) => {
                                     <span>Details</span>
                                 </Link>
                             </div>
-                        </div>
+                        </motion.div>
                     </AccordionTrigger>
                     {/* <AccordionContent>
                         <div className="description border border-y-dark dark:border-secondary dark:border-x-transparent  border-transparent p-4 mt-4">
@@ -105,7 +115,7 @@ const ProjectCard = ({project,first}) => {
                     </AccordionContent> */}
                 </AccordionItem>
         </Accordion>
-        </div>
+        </motion.div>
     )
 }
 

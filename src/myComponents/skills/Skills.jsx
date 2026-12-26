@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react'
+import { motion } from 'framer-motion'
 import Title from '../title/Title'
 import { Button } from '@/components/ui/button'
 import {
@@ -33,7 +34,13 @@ const Skills = () => {
     return (
         <section id='skills' className='mt-8 p-4' ref={ref}>
             <Title text={'Skills'} subTitle={"Tools and technologies I work with"}/>
-            <div className="container border border-dark dark:border-secondary rounded-lg p-4 mt-8">
+            <motion.div
+                className="container border border-dark dark:border-secondary rounded-lg p-4 mt-8"
+                initial={{ opacity: 0, y: 32 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
+            >
                 <div className="filter flex gap-4 mb-4 items-center justify-between">
                     <h2 className='font-semibold text-xl sm:text-3xl'>
                         <span className='text-primary-1 font-normal'>
@@ -78,19 +85,34 @@ const Skills = () => {
                 <Empty name={'Skills'}/>
                 :
                 <>
-                    <div className="skills flex gap-4 flex-wrap">
+                    <motion.div
+                        className="skills flex gap-4 flex-wrap"
+                        initial="hidden"
+                        animate="visible"
+                        variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.05 } } }}
+                        key={selectedBtn + page}
+                    >
                         {
                             skills?.data?.skills?.map((skill)=>(
-                                <div key={skill._id} className="skill p-2 py-0 border border-dark dark:border-secondary rounded-full">
+                                <motion.div
+                                    key={skill._id}
+                                    className="skill p-2 py-0 border border-dark dark:border-secondary rounded-full cursor-default"
+                                    variants={{
+                                        hidden: { opacity: 0, scale: 0.7 },
+                                        visible: { opacity: 1, scale: 1, transition: { type: 'spring', stiffness: 350, damping: 22 } },
+                                    }}
+                                    whileHover={{ scale: 1.08, y: -3 }}
+                                    whileTap={{ scale: 0.95 }}
+                                >
                                     <h4 className='text-base font-semibold'>{skill.skillName}</h4>
-                                </div>
+                                </motion.div>
                             ))
                         }
-                    </div>
+                    </motion.div>
                 </>
                 }
                 <Pagination response={skills} page={page} setFun={setPage} name="skills" />
-            </div>
+            </motion.div>
         </section>
     )
 }

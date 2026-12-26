@@ -16,7 +16,7 @@ const ProjectGalleryMobile = ({ images }) => {
                             <img
                                 src={image.url}
                                 alt={`project image ${index + 1}`}
-                                className='w-full max-h-[320px] object-cover'
+                                className='w-full max-h-80 object-cover'
                             />
                         </div>
                     </CarouselItem>
