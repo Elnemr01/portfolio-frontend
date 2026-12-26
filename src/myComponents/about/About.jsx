@@ -12,7 +12,7 @@ export const About = () => {
             <Title text="About Me" subTitle="Get to know who I am and what I do."/>
             <div className="container content flex flex-col md:grid md:grid-cols-2 gap-16 mt-10">
                 <Reveal variants={slideLeft} amount={0.15}>
-                    <div className="left text-dark dark:text-secondary text-lg md:text-xl flex flex-col gap-4 border border-dark rounded-md
+                    <div className="left text-dark dark:text-secondary h-full text-lg md:text-xl flex flex-col gap-4 border border-dark rounded-md
                     dark:border-secondary p-4">
                         <p>
                             I'm a frontend Developer specializing in <span className='text-primary-1 font-semibold'> React and Next.js </span> ,who translates design concepts into scalable,
